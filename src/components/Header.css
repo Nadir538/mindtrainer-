@@ -1,0 +1,264 @@
+/* ============================================
+   HEADER COMPONENT - With Theme Toggle
+   ============================================ */
+
+   .header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg-glass);
+    backdrop-filter: blur(25px);
+    border-bottom: 0.5px solid var(--border-light);
+    transition: all 0.3s ease;
+    animation: slideInDown 0.4s ease-out;
+  }
+  
+  @keyframes slideInDown {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .header-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  .menu-button {
+    background: rgba(0, 0, 0, 0.03);
+    border: none;
+    color: var(--text-primary);
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 14px;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+  }
+  
+  .dark-theme .menu-button {
+    background: rgba(255, 255, 255, 0.05);
+  }
+  
+  .menu-button:hover {
+    background: rgba(99, 102, 241, 0.1);
+    color: #6366f1;
+    transform: scale(1.02);
+  }
+  
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    padding: 6px 12px;
+    border-radius: 40px;
+  }
+  
+  .logo:hover {
+    background: rgba(0, 0, 0, 0.03);
+    transform: scale(1.02);
+  }
+  
+  .dark-theme .logo:hover {
+    background: rgba(255, 255, 255, 0.05);
+  }
+  
+  .logo svg {
+    width: 32px;
+    height: 32px;
+    color: #6366f1;
+    stroke: currentColor;
+    transition: transform 0.3s ease;
+  }
+  
+  .logo:hover svg {
+    transform: rotate(5deg);
+  }
+  
+  .logo-text {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .logo-text .highlight {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  /* Переключатель темы */
+  .theme-toggle {
+    background: rgba(0, 0, 0, 0.03);
+    border: none;
+    color: var(--text-primary);
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 40px;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+  }
+  
+  .dark-theme .theme-toggle {
+    background: rgba(255, 255, 255, 0.08);
+  }
+  
+  .theme-toggle:hover {
+    background: rgba(99, 102, 241, 0.1);
+    color: #6366f1;
+    transform: rotate(15deg);
+  }
+  
+  .theme-toggle:active {
+    transform: rotate(0deg) scale(0.95);
+  }
+  
+  /* Бейдж пользователя */
+  .user-badge {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 14px 6px 10px;
+    background: rgba(0, 0, 0, 0.03);
+    border-radius: 60px;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: 0.5px solid var(--border-light);
+  }
+  
+  .dark-theme .user-badge {
+    background: rgba(255, 255, 255, 0.05);
+  }
+  
+  .user-badge:hover {
+    background: rgba(99, 102, 241, 0.08);
+    transform: translateY(-1px);
+  }
+  
+  .user-avatar-mini {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.02) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6366f1;
+    transition: all 0.2s;
+    box-shadow: var(--shadow-sm);
+  }
+  
+  .dark-theme .user-avatar-mini {
+    background: rgba(255, 255, 255, 0.1);
+  }
+  
+  .user-badge:hover .user-avatar-mini {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+  }
+  
+  .user-avatar-mini svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+  }
+  
+  .user-info-mini {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+  }
+  
+  .user-name-mini {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+  
+  .user-grade-mini {
+    font-size: 11px;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+  
+  .logout-button {
+    background: rgba(0, 0, 0, 0.03);
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 40px;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+  }
+  
+  .dark-theme .logout-button {
+    background: rgba(255, 255, 255, 0.05);
+  }
+  
+  .logout-button:hover {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+    transform: translateY(-1px);
+  }
+  
+  /* Адаптивность */
+  @media (max-width: 768px) {
+    .header-inner {
+      padding: 10px 16px;
+    }
+    
+    .logo-text {
+      display: none;
+    }
+    
+    .logo {
+      padding: 6px;
+    }
+    
+    .user-info-mini {
+      display: none;
+    }
+    
+    .user-badge {
+      padding: 6px;
+    }
+    
+    .menu-button, .theme-toggle, .logout-button {
+      width: 38px;
+      height: 38px;
+    }
+  }

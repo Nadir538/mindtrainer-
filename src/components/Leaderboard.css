@@ -1,0 +1,300 @@
+/* ============================================
+   LEADERBOARD COMPONENT
+   Apple Vision Pro Style - Premium Rankings
+   ============================================ */
+
+   .leaderboard-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 20px;
+  }
+  
+  .leaderboard-card {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(25px);
+    border-radius: 56px;
+    padding: 48px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.1);
+    animation: leaderboardReveal 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+  }
+  
+  @keyframes leaderboardReveal {
+    from {
+      opacity: 0;
+      transform: scale(0.98) translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+  
+  .leaderboard-card h1 {
+    font-size: 32px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 32px;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, #1c1c1e 0%, #3a3a3c 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Вкладки */
+  .tabs {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 32px;
+    background: rgba(0, 0, 0, 0.03);
+    border-radius: 60px;
+    padding: 6px;
+  }
+  
+  .tabs button {
+    flex: 1;
+    padding: 12px 20px;
+    background: none;
+    border: none;
+    border-radius: 50px;
+    color: #6b7280;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  
+  .tabs button.active {
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    color: white;
+    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+  }
+  
+  .tabs button:hover:not(.active) {
+    background: rgba(0, 0, 0, 0.05);
+    color: #1c1c1e;
+  }
+  
+  /* Список */
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 600px;
+    overflow-y: auto;
+    padding-right: 8px;
+  }
+  
+  /* Элемент рейтинга */
+  .item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 16px 20px;
+    background: rgba(0, 0, 0, 0.02);
+    border-radius: 28px;
+    transition: all 0.2s;
+    border: 0.5px solid rgba(0, 0, 0, 0.03);
+  }
+  
+  .item:hover {
+    transform: translateX(8px);
+    background: rgba(99, 102, 241, 0.03);
+    border-color: rgba(99, 102, 241, 0.2);
+  }
+  
+  .item.current {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.08) 0%, rgba(139, 92, 246, 0.05) 100%);
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    animation: currentGlow 2s ease-in-out infinite;
+  }
+  
+  @keyframes currentGlow {
+    0%, 100% {
+      box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.2);
+    }
+    50% {
+      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+    }
+  }
+  
+  /* Место */
+  .rank {
+    width: 56px;
+    text-align: center;
+    font-size: 28px;
+    font-weight: 700;
+  }
+  
+  .rank-number {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 600;
+    color: #6b7280;
+  }
+  
+  .item.current .rank-number {
+    background: rgba(99, 102, 241, 0.15);
+    color: #6366f1;
+  }
+  
+  /* Информация о пользователе */
+  .user {
+    flex: 1;
+  }
+  
+  .name {
+    font-size: 17px;
+    font-weight: 600;
+    color: #1c1c1e;
+    margin-bottom: 4px;
+  }
+  
+  .nick {
+    font-size: 12px;
+    color: #6b7280;
+    margin-bottom: 4px;
+  }
+  
+  .grade {
+    font-size: 10px;
+    color: #6366f1;
+    background: rgba(99, 102, 241, 0.1);
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+  
+  /* Очки */
+  .score {
+    font-size: 24px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    min-width: 80px;
+    text-align: right;
+  }
+  
+  /* Пустое состояние */
+  .empty-leaderboard {
+    text-align: center;
+    padding: 60px 20px;
+    color: #6b7280;
+  }
+  
+  .empty-leaderboard svg {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 20px;
+    opacity: 0.5;
+  }
+  
+  .empty-leaderboard p {
+    font-size: 16px;
+  }
+  
+  /* Скелетон загрузки */
+  .skeleton-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 16px 20px;
+    background: rgba(0, 0, 0, 0.02);
+    border-radius: 28px;
+  }
+  
+  .skeleton-rank {
+    width: 56px;
+    height: 40px;
+    background: linear-gradient(90deg, rgba(0,0,0,0.05) 25%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.05) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 20px;
+  }
+  
+  .skeleton-user {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .skeleton-name {
+    width: 60%;
+    height: 18px;
+    background: linear-gradient(90deg, rgba(0,0,0,0.05) 25%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.05) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 8px;
+  }
+  
+  .skeleton-nick {
+    width: 40%;
+    height: 12px;
+    background: linear-gradient(90deg, rgba(0,0,0,0.05) 25%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.05) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 6px;
+  }
+  
+  .skeleton-score {
+    width: 60px;
+    height: 28px;
+    background: linear-gradient(90deg, rgba(0,0,0,0.05) 25%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.05) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 20px;
+  }
+  
+  /* Адаптивность */
+  @media (max-width: 768px) {
+    .leaderboard-card {
+      padding: 32px 24px;
+    }
+    
+    .leaderboard-card h1 {
+      font-size: 28px;
+      margin-bottom: 24px;
+    }
+    
+    .item {
+      gap: 12px;
+      padding: 14px 16px;
+    }
+    
+    .rank {
+      width: 44px;
+      font-size: 22px;
+    }
+    
+    .rank-number {
+      width: 32px;
+      height: 32px;
+      font-size: 14px;
+    }
+    
+    .name {
+      font-size: 15px;
+    }
+    
+    .score {
+      font-size: 20px;
+      min-width: 60px;
+    }
+    
+    .tabs button {
+      padding: 10px 16px;
+      font-size: 14px;
+    }
+  }
